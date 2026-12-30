@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KINGSTON • Подбор занятия | Демо CTRL Studio</title>
+<meta property="og:image" content="https://shipuchka432.github.io/kingston-demo/kingston.jpg"><meta name="description" content="Выберите зал, направление и удобное время. Пример заявки для администратора KINGSTON.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#171613;font:16px Arial,sans-serif}main{display:grid;grid-template-columns:52% 48%;min-height:100svh}section{position:relative;background:linear-gradient(transparent 55%,#18090099),url(./kingston.jpg) center/cover,#fa4920;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:3vw}header,footer,.line,button,dt{display:flex;justify-content:space-between;align-items:center}header,small,footer,dt{font:bold 12px monospace;letter-spacing:.055em;text-transform:uppercase}i{font:bold italic 33px Arial;letter-spacing:-4px}h1{font:bold 10.1vw/.88 Arial;letter-spacing:-.088em;margin:0 0 16px -0.5vw;transform:scaleX(.88);transform-origin:left;width:110%}article{padding:3vw 5vw;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}a{color:inherit;text-underline-offset:4px}h2{font-size:clamp(34px,3.8vw,68px);letter-spacing:-.056em;line-height:1;margin:24px 0}button,.tg{background:none;border:none;border-top:1px solid #bebcb4;font:bold 20px Arial;cursor:pointer;width:100%;text-align:left;padding:19px 4px;color:inherit;letter-spacing:-.025em}button span{font-size:24px;color:#dc3914}button:hover,button:focus-visible{color:#c8320f}button:last-child{border-bottom:1px solid #bebcb4}.tg{display:block;text-align:center;background:#171613;color:white;border:0;border-radius:50px;text-decoration:none;font-size:16px;padding:17px}.tg:hover{background:#bf350e}p{line-height:1.45;color:#625e56;margin:16px 0}#back{font:15px Arial;width:auto;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}b{color:#be300d}dt{color:#67645e}dd{font-size:21px;margin:4px 0 15px;font-weight:bold}footer{gap:15px;flex-wrap:wrap}#bar{height:4px;background:#ddd9cf;margin-top:16px}#fill{height:100%;background:#ff4920;transition:width .25s}#panel{max-width:560px;width:100%;margin:auto}
+@media(max-width:800px){main{display:block}section{height:35svh;min-height:210px;padding:18px 6vw;background-position:center 42%}h1{font-size:19vw;margin-bottom:6px}article{padding:22px 6vw;gap:26px}header,small,footer{font-size:10px}button{padding:14px 2px;font-size:18px}h2{margin:18px 0}i{font-size:26px}}
+</style>
+<main><section><header><i>K///</i>Саратов &nbsp; / &nbsp; 02 зала</header><div><h1>KINGSTON</h1><small>Студия танца и фитнеса</small></div></section>
+<article><header><b>● Демо записи</b><a href="https://t.me/ctrlstudio_dev">CTRL Studio ↗</a></header>
+<div id="panel"><div class="line"><small id="step"></small><button id="back">Назад</button></div><div id="bar"><div id="fill"></div></div><div id="form" aria-live="polite"></div></div>
+<div><a class="tg" href="https://t.me/ctrl_detail_demo_bot?start=kingston">Попробовать в Telegram ↗</a><p style="font-size:14px;text-align:center">Демо без бронирования и отправки заявки</p></div>
+<footer>Концепт CTRL Studio<a href="https://t.me/matvey_ctrl">Обсудить проект ↗</a></footer></article></main>
+<script>
+const data={"name":"KINGSTON · Демо","labels":["Филиал","Направление","Удобное время"],"questions":["Какой зал ближе?","Что хотите танцевать?","Когда вам удобно?"],"choices":[["Солнечный","2-я Дачная"],["Hip-Hop","Jazz-Funk","High Heels","All Styles"],["Будни днём","Будни вечером","Выходные","Любое время"]]}, answers=[],el=id=>document.getElementById(id)
+function render(){
+ const n=answers.length, form=el('form')
+ el('step').textContent=n===3?'Для администратора':'Шаг 0'+(n+1)+' / 03'
+ el('back').style.visibility=n?'visible':'hidden'
+ el('fill').style.width=(n+1)*25+'%'
+ form.innerHTML='<h2>'+(data.questions[n]||'Заявка на занятие')+'</h2>'
+ if(n<3){
+ form.innerHTML+='<p>'+(answers.join(' · ')||'Выберите ближайший филиал, затем стиль и удобное время.')+'</p>'
+ data.choices[n].forEach(value=>{const btn=document.createElement('button');btn.innerHTML=value+'<span>↗</span>';btn.onclick=()=>{answers.push(value);render()};form.append(btn)})
+ }else{
+ form.innerHTML+='<dl>'+answers.map((a,i)=>'<dt>'+data.labels[i]+'</dt><dd>'+a+'</dd>').join('')+'</dl><p>Администратор видит пожелания ученика и может сразу предложить подходящую группу и время.</p><button>Выбрать заново <span>↺</span></button>'
+ form.querySelector('button').onclick=()=>{answers.length=0;render()}
+ }}
+el('back').onclick=()=>{answers.pop();render()};render()
+</script></html>
